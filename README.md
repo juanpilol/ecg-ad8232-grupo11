@@ -1,61 +1,98 @@
-# Adquisición ECG con AD8232 — Grupo 11
+# Adquisición de ECG con AD8232 y Arduino UNO
 
-Proyecto de integración del curso **Electrónica para Ingeniería Biomédica**.
-Sistema de adquisición de ECG de una derivación basado en el módulo **AD8232** y un **Arduino UNO**, con una PCB de integración diseñada en **KiCad** y fabricable en la ruteadora CNC del laboratorio.
+Prototipo educativo de un electrocardiógrafo de una derivación, desarrollado por el **Grupo 11** en el curso *Electrónica para Ingeniería Biomédica* (Universidad del Desarrollo).
 
-## Integrantes
-- Juan Pablo Monsalve — [j.monsalvebudd.cl]
-- Benjamin Ulloa — [b.ulloapudd.cl]
+**Integrantes:** Juan Pablo Monsalve · Benjamin Ulloa
 
-Curso y sección: Electronica Biomedica · Grupo: 11
+> **Aviso:** este es un prototipo educativo y **no es un dispositivo médico**. No debe usarse para diagnóstico. Para probarlo con una persona, el computador debe funcionar solo con batería (sin cargador conectado).
 
-## Descripción
-El módulo AD8232 amplifica y filtra la señal biopotencial captada por tres electrodos (RA, LA, RL). Su salida analógica se digitaliza en el ADC de 10 bits del Arduino UNO y se envía por puerto serie al computador para visualizarla (Serial Plotter). Los pines LO+ y LO- indican si algún electrodo está desconectado.
+## Estado y versión presentada
+
+- **Versión presentada:** `[PENDIENTE: etiqueta o commit, por ejemplo v1.0]`
+- Parte I (problema y requerimientos): completa.
+- Parte II (esquemático, PCB y archivos de fabricación): completa.
+- Parte III (integración, pruebas y defensa): `[PENDIENTE: actualizar al cerrar]`
+
+## Qué hace
+
+El módulo AD8232 amplifica y filtra la señal captada por 3 electrodos de superficie. El Arduino UNO la digitaliza con su ADC de 10 bits a 500 muestras por segundo y la envía al computador por USB (serie, 115200 baudios). Una pantalla OLED I2C de 1,3" (128×64) `[PENDIENTE: indicar qué muestra]` acompaña la salida. Si un electrodo se desconecta, el sistema envía `!` en lugar del valor.
+
+## Arquitectura
+
+```
+Electrodos (RA, LA, RL) -> AD8232 -> Arduino UNO -> USB -> Computador (Serial Plotter)
+                                          |
+                                       OLED I2C
+```
+
+El diagrama de bloques completo está en `docs/`. `[PENDIENTE: agregar imagen]`
 
 ## Conexiones
+
 | AD8232 | Arduino UNO |
 |---|---|
-| 3.3V | 3.3V |
+| 3.3V | 3V3 |
 | GND | GND |
 | OUTPUT | A0 |
-| LO+ | D10 |
 | LO- | D11 |
+| LO+ | D10 |
+| SDN | sin conectar |
+
+| OLED I2C | Arduino UNO |
+|---|---|
+| SDA | A4 |
+| SCL | A5 |
+| VCC y GND | `[PENDIENTE: 3V3 o 5V, según el módulo]` y GND |
+
+En el prototipo, la PCB (shield) `[confirmar]` se monta sobre el Arduino. El AD8232 y la pantalla se unen con cables dupont.
+
+## Cómo compilar y cargar el firmware
+
+1. Abrir `firmware/ecg_ad8232/ecg_ad8232.ino` en el Arduino IDE.
+2. Instalar la librería de la pantalla: `[PENDIENTE: nombre, por ejemplo U8g2 o Adafruit SH110X]`.
+3. Seleccionar la placa **Arduino Uno** y el puerto correcto.
+4. Cargar el sketch.
+
+## Primera prueba
+
+1. Con los electrodos puestos, abrir **Herramientas → Serial Plotter** a **115200 baudios**.
+2. Debe verse un trazo con picos periódicos (complejos QRS).
+3. Al despegar un electrodo debe aparecer `!`.
+
+## Pruebas realizadas
+
+| Prueba | Criterio de aceptación | Resultado |
+|---|---|---|
+| Detección de electrodo desconectado | `!` al despegar y señal normal al volver | `[PENDIENTE]` |
+| Frecuencia de muestreo | 495 a 505 muestras por segundo | `[PENDIENTE]` |
+
+La evidencia (capturas y registros) está en `docs/`. `[PENDIENTE: enlazar archivos]`
 
 ## Estructura del repositorio
+
 ```
-ecg-ad8232-grupo11/
-|-- README.md
-|-- LICENSE
-|-- docs/
-|   |-- datasheets/     hojas de datos (AD8232, Arduino UNO)
-|   |-- bitacora.md     registro del trabajo del equipo
-|   `-- informes/       informes en PDF de cada parte
-|-- electronica/
-|   |-- kicad/          proyecto de KiCad (.kicad_sch, .kicad_pcb, .kicad_pro)
-|   |-- libraries/      símbolos, footprints y modelos 3D propios
-|   `-- outputs/        Gerber, drill, BOM, STEP, PDF e imágenes
-|-- firmware/
-|   `-- ecg_ad8232/     sketch de Arduino
-`-- software/           visualización y procesamiento en el computador
+README.md
+LICENSE
+docs/            datasheets, bitacora.md, informes, evidencia
+electronica/
+  kicad/         proyecto KiCad (esquemático y PCB)
+  libraries/     símbolos y footprints propios
+  outputs/       Gerber, drill, BOM, STEP, PDF e imágenes
+  caja/          modelos STL de la caja impresa en 3D
+firmware/        código del Arduino
+software/        herramientas del lado del computador
 ```
 
-## Uso del firmware
-1. Abrir `firmware/ecg_ad8232/ecg_ad8232.ino` en el IDE de Arduino y cargarlo en el Arduino UNO.
-2. Abrir el **Serial Plotter** a **115200 baudios**.
-3. Colocar los electrodos: rojo (RA) brazo derecho, amarillo (LA) brazo izquierdo, verde (RL) pierna derecha.
+## Fabricación de la PCB
 
-Un valor `!` en la salida indica electrodo desconectado.
+- 2 capas, ruteo por la cara inferior (B.Cu), 122,55 × 84,55 mm, 1,6 mm de espesor.
+- Pistas y separaciones de 0,8 mm (regla de la fresadora CNC).
+- 4 agujeros de montaje de 3,2 mm.
 
-## Seguridad
-Este es un prototipo educativo y **no es un dispositivo médico**. Al probarlo con electrodos puestos en una persona, usar un computador alimentado por batería (sin cargador conectado) o una batería externa.
+## Caja
 
-## Estado
-- [x] Parte I: definición del problema y requerimientos
-- [ ] Parte II: esquemático, layout y archivos de fabricación
-
-## Referencias
-- Tutorial de referencia: https://how2electronics.com/ecg-monitoring-with-ad8232-ecg-sensor-arduino/
-- Hoja de datos del AD8232 (Analog Devices): agregar en `docs/datasheets/`
+Caja impresa en 3D, de dos piezas (`electronica/caja/`): base y tapa con ventana para la pantalla. Ver `docs/` para las fotos. `[PENDIENTE]`
 
 ## Licencia
-MIT (ver archivo `LICENSE`).
+
+MIT. Ver `LICENSE`.
