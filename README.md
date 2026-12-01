@@ -8,7 +8,7 @@ Prototipo educativo de un electrocardiógrafo de una derivación, desarrollado p
 
 ## Estado y versión presentada
 
-- **Versión presentada:** `[PENDIENTE: etiqueta o commit, por ejemplo v1.0]`
+- **Versión presentada:** `v1.0` 2026-12-01
 - Parte I (problema y requerimientos): completa.
 - Parte II (esquemático, PCB y archivos de fabricación): completa.
 - Parte III (integración, pruebas y defensa): `[PENDIENTE: actualizar al cerrar]`
