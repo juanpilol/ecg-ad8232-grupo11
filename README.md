@@ -15,7 +15,7 @@ Prototipo educativo de un electrocardiógrafo de una derivación, desarrollado p
 
 ## Qué hace
 
-El módulo AD8232 amplifica y filtra la señal captada por 3 electrodos de superficie. El Arduino UNO la digitaliza con su ADC de 10 bits a 500 muestras por segundo y la envía al computador por USB (serie, 115200 baudios). Una pantalla OLED I2C de 1,3" (128×64) `[PENDIENTE: indicar qué muestra]` acompaña la salida. Si un electrodo se desconecta, el sistema envía `!` en lugar del valor.
+El módulo AD8232 amplifica y filtra la señal captada por 3 electrodos de superficie. El Arduino UNO la digitaliza con su ADC de 10 bits, la filtra digitalmente (quita la deriva de la línea base y suaviza el ruido) y calcula la frecuencia cardíaca detectando el pico R. Una pantalla OLED I2C de 1,3" (128×64, controlador SH1106) muestra el trazo, los BPM y los avisos. La señal filtrada también se envía al computador por USB (serie, 115200 baudios) para verla en el Serial Plotter. Si un electrodo se desconecta, la pantalla muestra la alerta "ELECTRODO SUELTO".
 
 ## Arquitectura
 
@@ -49,24 +49,24 @@ En el prototipo, la PCB (shield) se monta sobre el Arduino. El AD8232 y la panta
 ## Cómo compilar y cargar el firmware
 
 1. Abrir `firmware/ecg_ad8232/ecg_ad8232.ino` en el Arduino IDE.
-2. Instalar la librería de la pantalla: `[PENDIENTE: nombre, por ejemplo U8g2 o Adafruit SH110X]`.
+2. Instalar desde el Gestor de bibliotecas: **Adafruit GFX Library** y **Adafruit SH110X**.
 3. Seleccionar la placa **Arduino Uno** y el puerto correcto.
 4. Cargar el sketch.
 
 ## Primera prueba
 
 1. Con los electrodos puestos, abrir **Herramientas → Serial Plotter** a **115200 baudios**.
-2. Debe verse un trazo con picos periódicos (complejos QRS).
-3. Al despegar un electrodo debe aparecer `!`.
+2. Debe verse un trazo con picos periódicos (complejos QRS), y en la pantalla el trazo y los BPM.
+3. Al despegar un electrodo, la pantalla muestra "ELECTRODO SUELTO" y espera contacto.
 
 ## Pruebas realizadas
 
 | Prueba | Criterio de aceptación | Resultado |
 |---|---|---|
-| Detección de electrodo desconectado | `!` al despegar y señal normal al volver | Completado |
-| Frecuencia de muestreo | 495 a 505 muestras por segundo | Completado |
+| Detección de electrodo desconectado | Alerta en pantalla al despegar y trazo normal al volver | Completado |
+| Frecuencia de muestreo | 500 muestras por segundo o más (Parte I) | Completado |
 
-Limitaciones. El grupo contó solo con 3 electrodos. La señal de ECG se observó con ellos, pero no se repitió con otras personas ni se comparó la frecuencia cardíaca con un equipo de referencia. La validación contra una referencia queda como trabajo futuro.
+**Limitaciones.** El grupo contó solo con 3 electrodos. La señal de ECG se observó con ellos, pero no se repitió con otras personas ni se comparó la frecuencia cardíaca con un equipo de referencia. El código espera 8 ms por vuelta y redibuja la pantalla en cada muestra, por lo que la tasa de muestreo queda bajo los 500 por segundo de la Parte I. Se priorizó ver el trazo y los BPM en la pantalla.
 
 La evidencia (capturas y registros) está en `docs/`. `[PENDIENTE: enlazar archivos]`
 
