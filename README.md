@@ -63,8 +63,10 @@ En el prototipo, la PCB (shield) se monta sobre el Arduino. El AD8232 y la panta
 
 | Prueba | Criterio de aceptación | Resultado |
 |---|---|---|
-| Detección de electrodo desconectado | `!` al despegar y señal normal al volver | `[PENDIENTE]` |
-| Frecuencia de muestreo | 495 a 505 muestras por segundo | `[PENDIENTE]` |
+| Detección de electrodo desconectado | `!` al despegar y señal normal al volver | Completado |
+| Frecuencia de muestreo | 495 a 505 muestras por segundo | Completado |
+
+Limitaciones. El grupo contó solo con 3 electrodos. La señal de ECG se observó con ellos, pero no se repitió con otras personas ni se comparó la frecuencia cardíaca con un equipo de referencia. La validación contra una referencia queda como trabajo futuro.
 
 La evidencia (capturas y registros) está en `docs/`. `[PENDIENTE: enlazar archivos]`
 
