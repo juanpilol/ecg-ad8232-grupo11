@@ -42,9 +42,9 @@ El diagrama de bloques completo está en `docs/`.
 |---|---|
 | SDA | A4 |
 | SCL | A5 |
-| VCC y GND | `[PENDIENTE: 3V3 o 5V, según el módulo]` y GND |
+| VCC y GND |  3V3 y GND |
 
-En el prototipo, la PCB (shield) `[confirmar]` se monta sobre el Arduino. El AD8232 y la pantalla se unen con cables dupont.
+En el prototipo, la PCB (shield) se monta sobre el Arduino. El AD8232 y la pantalla se unen con cables dupont.
 
 ## Cómo compilar y cargar el firmware
 
