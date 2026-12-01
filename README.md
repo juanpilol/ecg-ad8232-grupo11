@@ -11,7 +11,7 @@ Prototipo educativo de un electrocardiógrafo de una derivación, desarrollado p
 - **Versión presentada:** `v1.0` 2026-12-01
 - Parte I (problema y requerimientos): completa.
 - Parte II (esquemático, PCB y archivos de fabricación): completa.
-- Parte III (integración, pruebas y defensa): `[PENDIENTE: actualizar al cerrar]`
+- Parte III (integración, pruebas y defensa): en curso
 
 ## Qué hace
 
@@ -25,7 +25,7 @@ Electrodos (RA, LA, RL) -> AD8232 -> Arduino UNO -> USB -> Computador (Serial Pl
                                        OLED I2C
 ```
 
-El diagrama de bloques completo está en `docs/`. `[PENDIENTE: agregar imagen]`
+El diagrama de bloques completo está en `docs/`. 
 
 ## Conexiones
 
